@@ -64,20 +64,6 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging Studio-Dio-Android.apk | grep -E "package: name=|sdkVersion:|targetSdkVersion:"
           sha256sum Studio-Dio-Android.apk
 
-      - name: Install and launch on Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        continue-on-error: true
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          disable-animations: true
-          script: |
-            adb install Studio-Dio-Android.apk
-            adb shell am start -n com.studiodio.app/.MainActivity
-            sleep 8
-            adb shell pidof com.studiodio.app
-
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -99,4 +85,18 @@ jobs:
               --repo "$GITHUB_REPOSITORY" \
               --title "Studio Dio $TAG" \
               --notes "Installable Android debug-signed APK for testing. This is not a Play Store production-signed build."
+
+      - name: Install and launch on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install Studio-Dio-Android.apk
+            adb shell am start -n com.studiodio.app/.MainActivity
+            sleep 8
+            adb shell pidof com.studiodio.app
           fi
