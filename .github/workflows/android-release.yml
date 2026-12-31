@@ -85,6 +85,7 @@ jobs:
               --repo "$GITHUB_REPOSITORY" \
               --title "Studio Dio $TAG" \
               --notes "Installable Android debug-signed APK for testing. This is not a Play Store production-signed build."
+          fi
 
       - name: Install and launch on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
@@ -99,4 +100,3 @@ jobs:
             adb shell am start -n com.studiodio.app/.MainActivity
             sleep 8
             adb shell pidof com.studiodio.app
-          fi
